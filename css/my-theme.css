@@ -1,0 +1,528 @@
+/* =========================================================
+   ТЕМА: ПОЛЯРНЫЙ ГРАФИТ (PowerPoint 16:9 + Вертикальные слайды)
+   ========================================================= */
+
+:root {
+    --bg-outer: #171b22;        /* Внешний фон */
+    --bg-slide: #2a303c;        /* Фон слайда */
+    --bg-card: #222731;         /* Карточки и кнопки */
+    --border-slide: #4c566a;    /* Жёсткая рамка слайда */
+    --text-main: #eceff4;       /* Основной текст */
+    --text-muted: #d8dee9;      /* Вторичный текст */
+    --frost-light: #88c0d0;     /* Полярный голубой */
+    --frost-blue: #81a1c1;      /* Холодный синий */
+    --aurora-green: #a3be8c;    /* Успех */
+    --aurora-red: #bf616a;      /* Ошибка */
+}
+
+body, .reveal {
+    background-color: var(--bg-outer);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Ubuntu, Cantarell, sans-serif;
+    font-size: 34px;
+    line-height: 1.4;
+}
+
+/* Внешний контейнер вертикальной стопки — прозрачный и без рамки */
+.reveal .slides section.stack {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    overflow: visible;
+}
+
+/* Жёсткий прямоугольный слайд */
+.reveal .slides section:not(.stack) {
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--bg-slide);
+    border: 3px solid var(--border-slide);
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+    padding: 40px 55px;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Поднимаем сетку слайдов к верху экрана в режиме Обзора (Overview) */
+.reveal.overview .slides {
+    top: 22% !important;
+}
+
+/* Заголовки обычных слайдов строго наверху */
+.reveal h2 {
+    color: var(--frost-light);
+    font-size: 1.35em;
+    font-weight: 700;
+    text-transform: none;
+    margin: 0 0 30px 0;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border-slide);
+    text-align: left;
+}
+
+.reveal h3 {
+    color: var(--frost-blue);
+    font-size: 1.05em;
+    text-transform: none;
+    margin: 10px 0 20px 0;
+}
+
+.reveal p {
+    margin: 20px 0;
+}
+
+.reveal strong, .reveal b {
+    color: var(--frost-light);
+}
+
+/* ===== ТИТУЛЬНЫЙ СЛАЙД ===== */
+.reveal .slides section.title-slide.present {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.reveal .slides section.title-slide h1 {
+    font-size: 2.5em;
+    color: var(--frost-light);
+    text-transform: none;
+    margin: 0 0 18px 0;
+}
+
+.reveal .slides section.title-slide h3 {
+    font-size: 1.05em;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin: 0;
+}
+
+.reveal .title-meta {
+    position: absolute;
+    right: 45px;
+    bottom: 40px;
+    text-align: right;
+    font-size: 0.75em;
+    line-height: 1.5;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    padding: 16px 24px;
+    border-right: 4px solid var(--frost-light);
+    border-radius: 6px;
+}
+
+/* ===== РАЗДЕЛИТЕЛИ И ЗАКЛЮЧЕНИЕ ===== */
+.reveal .slides section.divider-slide.present,
+.reveal .slides section.outro-slide.present {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.reveal .slides section.divider-slide h1,
+.reveal .slides section.outro-slide h1 {
+    font-size: 2.1em;
+    color: var(--frost-light);
+    text-transform: none;
+    margin-bottom: 18px;
+}
+
+.reveal .slides section.divider-slide h2 {
+    border-bottom: none;
+    text-align: center;
+    color: var(--text-main);
+    font-weight: 400;
+    margin: 0;
+}
+
+/* Картинки и формулы */
+.reveal img {
+    max-height: 310px;
+    border-radius: 8px;
+    margin: 12px auto;
+}
+
+.reveal .katex-display {
+    margin: 24px 0;
+}
+
+/* ===== ПАНЕЛЬ ФУНКЦИОНАЛЬНЫХ КНОПОК (сверху справа) ===== */
+.top-toolbar {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    z-index: 100;
+    display: flex;
+    gap: 8px;
+}
+
+.top-toolbar button {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-slide);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.top-toolbar button:hover {
+    background: var(--frost-light);
+    color: var(--bg-outer);
+    border-color: var(--frost-light);
+}
+
+/* Стрелки навигации подняты выше счётчика слайдов */
+.reveal .controls {
+    color: var(--frost-light);
+    bottom: 58px;
+    right: 16px;
+}
+
+.reveal .progress {
+    color: var(--frost-light);
+    height: 4px;
+}
+
+/* Счётчик слайдов аккуратно под стрелками */
+.reveal .slide-number {
+    bottom: 14px;
+    right: 18px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 18px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-slide);
+}
+
+/* =========================================================
+   СТИЛИ КАЛЬКУЛЯТОРОВ (фигура слева + вывод KaTeX справа)
+   ========================================================= */
+.calc-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    height: 520px;
+}
+
+.shape-stage {
+    position: relative;
+    width: 560px;
+    height: 440px;
+    flex-shrink: 0;
+}
+
+.shape-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Поле ввода прямо внутри контура фигуры */
+.shape-field {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(23, 27, 34, 0.88);
+    border: 1.5px solid var(--border-slide);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 20px;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.shape-field label {
+    color: var(--frost-light);
+    font-weight: 600;
+}
+
+.shape-field input {
+    width: 72px;
+    font-size: 19px;
+    padding: 3px 6px;
+    background: #eceff4;
+    color: #171b22;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+    font-weight: 600;
+}
+
+.shape-field input:focus {
+    box-shadow: 0 0 0 2px var(--frost-light);
+}
+
+/* Правая колонка с выводом P и S через KaTeX */
+.calc-output {
+    flex: 1;
+    text-align: left;
+    background: var(--bg-card);
+    border: 2px solid var(--border-slide);
+    border-radius: 10px;
+    padding: 28px 32px;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.calc-row {
+    font-size: 32px;
+    color: var(--text-main);
+}
+
+.calc-error {
+    color: var(--aurora-red);
+    font-size: 24px;
+    font-weight: 600;
+    min-height: 32px;
+}
+
+.calc-hint {
+    color: var(--text-muted);
+    font-size: 18px;
+    opacity: 0.8;
+    margin-top: 6px;
+}
+
+/* Компактный блок исходного кода без скроллов */
+.reveal pre {
+    width: 92%;
+    margin: 15px auto;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-slide);
+    border-radius: 8px;
+}
+
+.reveal pre code {
+    font-size: 20px;
+    line-height: 1.35;
+    padding: 18px 22px;
+    max-height: 500px;
+    overflow: hidden;
+}
+
+/* ===== СЛАЙДЫ С МЕМАМИ (только фото по центру) ===== */
+.reveal .slides section.meme-slide.present {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.reveal .slides section.meme-slide img {
+    max-height: 620px;
+    max-width: 1150px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0;
+}
+
+/* =========================================================
+   ДОПОЛНИТЕЛЬНЫЕ ТЕМЫ (Светлая и Токио-неон)
+   ========================================================= */
+body[data-theme="light"] {
+    --bg-outer: #dbe2ea;
+    --bg-slide: #ffffff;
+    --bg-card: #f1f5f9;
+    --border-slide: #94a3b8;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --frost-light: #1d4ed8;
+    --frost-blue: #2563eb;
+    --aurora-green: #15803d;
+    --aurora-red: #dc2626;
+}
+
+body[data-theme="light"] .shape-field {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+body[data-theme="light"] .shape-field input {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+body[data-theme="neon"] {
+    --bg-outer: #11121a;
+    --bg-slide: #1a1b26;
+    --bg-card: #24283b;
+    --border-slide: #ff79c6;
+    --text-main: #f8f8f2;
+    --text-muted: #c0caf5;
+    --frost-light: #ff79c6;
+    --frost-blue: #8be9fd;
+    --aurora-green: #50fa7b;
+    --aurora-red: #ff5555;
+}
+
+/* =========================================================
+   ВЫДВИЖНАЯ КНОПКА С ФУНКЦИОНАЛОМ (сверху справа)
+   ========================================================= */
+.fab-menu {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.fab-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--frost-light);
+    border: 2px solid var(--border-slide);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s, background 0.15s;
+}
+
+.fab-toggle:hover {
+    background: var(--frost-light);
+    color: var(--bg-outer);
+}
+
+.fab-menu.open .fab-toggle {
+    transform: rotate(90deg);
+}
+
+.fab-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fab-menu.open .fab-items {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.fab-items button {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1.5px solid var(--border-slide);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    text-align: right;
+    cursor: pointer;
+    min-width: 155px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: background 0.15s, color 0.15s;
+}
+
+.fab-items button:hover {
+    background: var(--frost-light);
+    color: var(--bg-outer);
+    border-color: var(--frost-light);
+}
+
+/* Тема: Лес (глубокий хвойный) */
+body[data-theme="forest"] {
+    --bg-outer: #131c17;
+    --bg-slide: #1d2b23;
+    --bg-card: #16221b;
+    --border-slide: #3d5a49;
+    --text-main: #edf5ef;
+    --text-muted: #c2d6c8;
+    --frost-light: #7fd4a1;
+    --frost-blue: #5cb883;
+    --aurora-green: #9ae6b4;
+    --aurora-red: #f08080;
+}
+
+/* Тема: Терракота (тёплая глина и песок) */
+body[data-theme="terracotta"] {
+    --bg-outer: #211714;
+    --bg-slide: #31221d;
+    --bg-card: #271b17;
+    --border-slide: #784c3d;
+    --text-main: #fdf4ef;
+    --text-muted: #e3c8bc;
+    --frost-light: #e88d67;
+    --frost-blue: #f3b08e;
+    --aurora-green: #a8d5a2;
+    --aurora-red: #ff7b7b;
+}
+
+/* Тема: Океан (глубокий морской) */
+body[data-theme="ocean"] {
+    --bg-outer: #0c1926;
+    --bg-slide: #13273b;
+    --bg-card: #0f2030;
+    --border-slide: #2d5a7b;
+    --text-main: #f0f8ff;
+    --text-muted: #b8d8eb;
+    --frost-light: #38bdf8;
+    --frost-blue: #7dd3fc;
+    --aurora-green: #4ade80;
+    --aurora-red: #fb7185;
+}
+
+/* Удобное перетаскивание мышкой в режиме Обзора */
+.reveal.overview {
+    cursor: grab;
+    user-select: none;
+}
+
+.reveal.overview.is-grabbing {
+    cursor: grabbing;
+}
+
+/* Тема: Светло-серая (мягкий светлый графит) */
+body[data-theme="gray"] {
+    --bg-outer: #adb7c2;
+    --bg-slide: #cfd6de;
+    --bg-card: #bcc5cf;
+    --border-slide: #64748b;
+    --text-main: #1e293b;
+    --text-muted: #334155;
+    --frost-light: #1e40af;
+    --frost-blue: #2563eb;
+    --aurora-green: #15803d;
+    --aurora-red: #b91c1c;
+}
+
+body[data-theme="gray"] .shape-field {
+    background: rgba(236, 240, 244, 0.92);
+}
+
+body[data-theme="gray"] .shape-field input {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+/* Тёмная подложка под SVG-фигуры, чтобы белые буквы были чётко видны */
+body[data-theme="gray"] .reveal img[src$=".svg"] {
+    background: #2e3440;
+    padding: 14px;
+    border-radius: 12px;
+}

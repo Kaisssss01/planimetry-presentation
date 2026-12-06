@@ -1,0 +1,6 @@
+<svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="110" cy="110" r="80" fill="rgba(255, 121, 198, 0.15)" stroke="#ff79c6" stroke-width="4"/>
+  <circle cx="110" cy="110" r="4" fill="#8be9fd"/>
+  <line x1="110" y1="110" x2="190" y2="110" stroke="#8be9fd" stroke-width="3" stroke-dasharray="6,4"/>
+  <text x="145" y="100" fill="#ffffff" font-size="22" font-family="sans-serif" font-weight="bold">r</text>
+</svg>

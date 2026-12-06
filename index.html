@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планиметрия — Вариант №4</title>
+
+    <!-- Локальные стили Reveal.js -->
+    <link rel="stylesheet" href="dist/reset.css">
+    <link rel="stylesheet" href="dist/reveal.css">
+    <link rel="stylesheet" href="dist/plugin/highlight/monokai.css">
+
+    <!-- Локальные стили KaTeX и меню -->
+    <link rel="stylesheet" href="plugin/katex/katex.min.css">
+    <link rel="stylesheet" href="plugin/menu/menu.css">
+
+    <!-- Тема Полярный графит -->
+    <link rel="stylesheet" href="css/my-theme.css">
+</head>
+<body>
+
+    <!-- Панель функциональных кнопок -->
+        <!-- Выдвижная кнопка с функционалом -->
+    <div id="fab-menu" class="fab-menu">
+        <button class="fab-toggle" onclick="toggleFabMenu()" title="Инструменты">⚙</button>
+        <div class="fab-items">
+            <button onclick="Reveal.slide(0, 0); toggleFabMenu();">Домой</button>
+            <button onclick="Reveal.prev(); toggleFabMenu();">Назад</button>
+            <button onclick="Reveal.toggleOverview(); toggleFabMenu();">Обзор</button>
+            <button onclick="toggleFullscreen(); toggleFabMenu();">Полный экран</button>
+            <button id="theme-btn" onclick="cycleTheme()">Тема: Графит</button>
+        </div>
+    </div>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- 00. Титульный слайд -->
+            <section class="title-slide" data-markdown="slides/00-intro/01-title.md"></section>
+
+            <!-- 01. Раздел: Определения -->
+            <section>
+                <section class="divider-slide" data-markdown="slides/01-definitions/00-divider.md"></section>
+                <section data-markdown="slides/01-definitions/01-circle.md"></section>
+                <section data-markdown="slides/01-definitions/02-square.md"></section>
+                <section data-markdown="slides/01-definitions/03-triangle.md"></section>
+                <section data-markdown="slides/01-definitions/04-parallelogram.md"></section>
+                <section data-markdown="slides/01-definitions/05-trapezoid.md"></section>
+                <section data-markdown="slides/01-definitions/06-rhombus.md"></section>
+                <section class="meme-slide" data-menu-title="Геометрический юмор #1" data-markdown="slides/07-memes/01-meme.md"></section>
+            </section>
+
+            <!-- 02. Раздел: Периметр — теория -->
+            <section>
+                <section class="divider-slide" data-markdown="slides/02-perimeter-theory/00-divider.md"></section>
+                <section data-markdown="slides/02-perimeter-theory/01-circle-p.md"></section>
+                <section data-markdown="slides/02-perimeter-theory/02-trapezoid-p.md"></section>
+                <section data-markdown="slides/02-perimeter-theory/03-triangle-p.md"></section>
+                <section data-markdown="slides/02-perimeter-theory/04-parallelogram-p.md"></section>
+                <section data-markdown="slides/02-perimeter-theory/05-square-rhombus-p.md"></section>
+                <section class="meme-slide" data-menu-title="Геометрический юмор #2" data-markdown="slides/07-memes/02-meme.md"></section>
+            </section>
+
+            <!-- 03. Раздел: Площадь — теория -->
+            <section>
+                <section class="divider-slide" data-markdown="slides/04-area-theory/00-divider.md"></section>
+                <section data-markdown="slides/04-area-theory/01-circle-r.md"></section>
+                <section data-markdown="slides/04-area-theory/02-circle-p.md"></section>
+                <section data-markdown="slides/04-area-theory/03-trapezoid-ah.md"></section>
+                <section data-markdown="slides/04-area-theory/04-trapezoid-mh.md"></section>
+                <section data-markdown="slides/04-area-theory/05-triangle-ah.md"></section>
+                <section data-markdown="slides/04-area-theory/06-triangle-angle.md"></section>
+                <section data-markdown="slides/04-area-theory/07-triangle-heron.md"></section>
+                <section data-markdown="slides/04-area-theory/08-parallelogram-ah.md"></section>
+                <section data-markdown="slides/04-area-theory/09-parallelogram-angle.md"></section>
+                <section data-markdown="slides/04-area-theory/10-rhombus-ah.md"></section>
+                <section data-markdown="slides/04-area-theory/11-rhombus-angle.md"></section>
+                <section data-markdown="slides/04-area-theory/12-rhombus-diag.md"></section>
+                <section data-markdown="slides/04-area-theory/13-square-a.md"></section>
+                <section data-markdown="slides/04-area-theory/14-square-d.md"></section>
+                <section class="meme-slide" data-menu-title="Геометрический юмор #3" data-markdown="slides/07-memes/03-meme.md"></section>
+            </section>
+
+            <!-- 04. Объединённый раздел: Калькуляторы P и S (JS) -->
+            <section>
+                <section class="divider-slide" data-markdown="slides/05-area-js/00-divider.md"></section>
+
+                <!-- 1. Круг -->
+                <section data-menu-title="Калькулятор: Круг">
+                    <h2>Калькулятор: Круг</h2>
+                    <div class="calc-layout">
+                        <div class="shape-stage">
+                            <svg viewBox="0 0 560 440">
+                                <circle cx="280" cy="220" r="185" fill="rgba(136,192,208,0.16)" stroke="#88c0d0" stroke-width="5"/>
+                                <circle cx="280" cy="220" r="5" fill="#eceff4"/>
+                                <line x1="280" y1="220" x2="465" y2="220" stroke="#a3be8c" stroke-width="3" stroke-dasharray="8,5"/>
+                            </svg>
+                            <div class="shape-field" style="top: 155px; left: 300px;">
+                                <label>r =</label><input id="c-r" type="number" step="any" oninput="updateCircle('r')">
+                            </div>
+                            <div class="shape-field" style="top: 290px; left: 205px;">
+                                <label>P =</label><input id="c-p" type="number" step="any" oninput="updateCircle('p')">
+                            </div>
+                        </div>
+                        <div class="calc-output">
+                            <div id="c-out-p" class="calc-row"></div>
+                            <div id="c-out-s" class="calc-row"></div>
+                            <div id="c-err" class="calc-error"></div>
+                            <div class="calc-hint">Введите радиус r или периметр P</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Квадрат -->
+                <section data-menu-title="Калькулятор: Квадрат">
+                    <h2>Калькулятор: Квадрат</h2>
+                    <div class="calc-layout">
+                        <div class="shape-stage">
+                            <svg viewBox="0 0 560 440">
+                                <rect x="115" y="45" width="330" height="330" fill="rgba(136,192,208,0.16)" stroke="#88c0d0" stroke-width="5"/>
+                                <line x1="115" y1="375" x2="445" y2="45" stroke="#a3be8c" stroke-width="3" stroke-dasharray="8,5"/>
+                            </svg>
+                            <div class="shape-field" style="top: 325px; left: 225px;">
+                                <label>a =</label><input id="sq-a" type="number" step="any" oninput="updateSquare('a')">
+                            </div>
+                            <div class="shape-field" style="top: 185px; left: 230px;">
+                                <label>d =</label><input id="sq-d" type="number" step="any" oninput="updateSquare('d')">
+                            </div>
+                        </div>
+                        <div class="calc-output">
+                            <div id="sq-out-p" class="calc-row"></div>
+                            <div id="sq-out-s" class="calc-row"></div>
+                            <div id="sq-err" class="calc-error"></div>
+                            <div class="calc-hint">Введите сторону a или диагональ d</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Ромб -->
+                <section data-menu-title="Калькулятор: Ромб">
+                    <h2>Калькулятор: Ромб</h2>
+                    <div class="calc-layout">
+                        <div class="shape-stage">
+                            <svg viewBox="0 0 560 440">
+                                <polygon points="280,25 510,220 280,415 50,220" fill="rgba(136,192,208,0.16)" stroke="#88c0d0" stroke-width="5"/>
+                                <line x1="280" y1="25" x2="280" y2="415" stroke="#a3be8c" stroke-width="3" stroke-dasharray="8,5"/>
+                                <line x1="50" y1="220" x2="510" y2="220" stroke="#ebcb8b" stroke-width="3" stroke-dasharray="8,5"/>
+                            </svg>
+                            <div class="shape-field" style="top: 105px; left: 120px;">
+                                <label>a =</label><input id="rh-a" type="number" step="any" oninput="updateRhombus('a')">
+                            </div>
+                            <div class="shape-field" style="top: 105px; left: 315px;">
+                                <label>h =</label><input id="rh-h" type="number" step="any" oninput="updateRhombus('h')">
+                            </div>
+                            <div class="shape-field" style="top: 198px; left: 90px;">
+                                <label>α° =</label><input id="rh-ang" type="number" step="any" oninput="updateRhombus('ang')">
+                            </div>
+                            <div class="shape-field" style="top: 198px; left: 310px;">
+                                <label>d₁ =</label><input id="rh-d1" type="number" step="any" oninput="updateRhombus('diag')">
+                            </div>
+                            <div class="shape-field" style="top: 295px; left: 215px;">
+                                <label>d₂ =</label><input id="rh-d2" type="number" step="any" oninput="updateRhombus('diag')">
+                            </div>
+                        </div>
+                        <div class="calc-output">
+                            <div id="rh-out-p" class="calc-row"></div>
+                            <div id="rh-out-s" class="calc-row"></div>
+                            <div id="rh-err" class="calc-error"></div>
+                            <div class="calc-hint">Способы: (a и h), (a и α°) или (d₁ и d₂)</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Параллелограмм -->
+                <section data-menu-title="Калькулятор: Параллелограмм">
+                    <h2>Калькулятор: Параллелограмм</h2>
+                    <div class="calc-layout">
+                        <div class="shape-stage">
+                            <svg viewBox="0 0 560 440">
+                                <polygon points="145,55 515,55 415,385 45,385" fill="rgba(136,192,208,0.16)" stroke="#88c0d0" stroke-width="5"/>
+                                <line x1="145" y1="55" x2="145" y2="385" stroke="#a3be8c" stroke-width="3" stroke-dasharray="8,5"/>
+                            </svg>
+                            <div class="shape-field" style="top: 332px; left: 225px;">
+                                <label>a =</label><input id="par-a" type="number" step="any" oninput="updateParallelogram('a')">
+                            </div>
+                            <div class="shape-field" style="top: 175px; left: 68px;">
+                                <label>b =</label><input id="par-b" type="number" step="any" oninput="updateParallelogram('b')">
+                            </div>
+                            <div class="shape-field" style="top: 175px; left: 265px;">
+                                <label>h =</label><input id="par-h" type="number" step="any" oninput="updateParallelogram('h')">
+                            </div>
+                            <div class="shape-field" style="top: 265px; left: 100px;">
+                                <label>α° =</label><input id="par-ang" type="number" step="any" oninput="updateParallelogram('ang')">
+                            </div>
+                        </div>
+                        <div class="calc-output">
+                            <div id="par-out-p" class="calc-row"></div>
+                            <div id="par-out-s" class="calc-row"></div>
+                            <div id="par-err" class="calc-error"></div>
+                            <div class="calc-hint">Способы: (a, b), (a, h) или (a, b, α°)</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Трапеция -->
+                <section data-menu-title="Калькулятор: Трапеция">
+                    <h2>Калькулятор: Трапеция</h2>
+                    <div class="calc-layout">
+                        <div class="shape-stage">
+                            <svg viewBox="0 0 560 440">
+                                <polygon points="150,50 410,50 515,390 45,390" fill="rgba(136,192,208,0.16)" stroke="#88c0d0" stroke-width="5"/>
+                                <line x1="150" y1="50" x2="150" y2="390" stroke="#a3be8c" stroke-width="3" stroke-dasharray="8,5"/>
+                                <line x1="98" y1="220" x2="462" y2="220" stroke="#ebcb8b" stroke-width="3" stroke-dasharray="8,5"/>
+                            </svg>
+                            <div class="shape-field" style="top: 62px; left: 225px;">
+                                <label>b =</label><input id="tr-b" type="number" step="any" oninput="updateTrapezoid('side')">
+                            </div>
+                            <div class="shape-field" style="top: 335px; left: 225px;">
+                                <label>a =</label><input id="tr-a" type="number" step="any" oninput="updateTrapezoid('side')">
+                            </div>
+                            <div class="shape-field" style="top: 255px; left: 78px;">
+                                <label>c =</label><input id="tr-c" type="number" step="any" oninput="updateTrapezoid('side')">
+                            </div>
+                            <div class="shape-field" style="top: 255px; left: 360px;">
+                                <label>d =</label><input id="tr-d" type="number" step="any" oninput="updateTrapezoid('side')">
+                            </div>
+                            <div class="shape-field" style="top: 138px; left: 162px;">
+                                <label>h =</label><input id="tr-h" type="number" step="any" oninput="updateTrapezoid('h')">
+                            </div>
+                            <div class="shape-field" style="top: 198px; left: 280px;">
+                                <label>m =</label><input id="tr-m" type="number" step="any" oninput="updateTrapezoid('m')">
+                            </div>
+                        </div>
+                        <div class="calc-output">
+                            <div id="tr-out-p" class="calc-row"></div>
+                            <div id="tr-out-s" class="calc-row"></div>
+                            <div id="tr-err" class="calc-error"></div>
+                            <div class="calc-hint">P: (a,b,c,d) | S: (a,b,h) или (m,h)</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Треугольник -->
+                <section data-menu-title="Калькулятор: Треугольник">
+                    <h2>Калькулятор: Треугольник</h2>
+                    <div class="calc-layout">
+                        <div class="shape-stage">
+                            <svg viewBox="0 0 560 440">
+                                <polygon points="240,40 45,390 515,390" fill="rgba(136,192,208,0.16)" stroke="#88c0d0" stroke-width="5"/>
+                                <line x1="240" y1="40" x2="240" y2="390" stroke="#a3be8c" stroke-width="3" stroke-dasharray="8,5"/>
+                            </svg>
+                            <div class="shape-field" style="top: 335px; left: 245px;">
+                                <label>a =</label><input id="tri-a" type="number" step="any" oninput="updateTriangle('a')">
+                            </div>
+                            <div class="shape-field" style="top: 205px; left: 95px;">
+                                <label>b =</label><input id="tri-b" type="number" step="any" oninput="updateTriangle('b')">
+                            </div>
+                            <div class="shape-field" style="top: 205px; left: 325px;">
+                                <label>c =</label><input id="tri-c" type="number" step="any" oninput="updateTriangle('c')">
+                            </div>
+                            <div class="shape-field" style="top: 135px; left: 215px;">
+                                <label>h =</label><input id="tri-h" type="number" step="any" oninput="updateTriangle('h')">
+                            </div>
+                            <div class="shape-field" style="top: 300px; left: 82px;">
+                                <label>α° =</label><input id="tri-ang" type="number" step="any" oninput="updateTriangle('ang')">
+                            </div>
+                        </div>
+                        <div class="calc-output">
+                            <div id="tri-out-p" class="calc-row"></div>
+                            <div id="tri-out-s" class="calc-row"></div>
+                            <div id="tri-err" class="calc-error"></div>
+                            <div class="calc-hint">Способы: (a,b,c), (a,h) или (a,b,α°)</div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- 05. Раздел: Исходный код -->
+            <section>
+                <section class="divider-slide" data-markdown="slides/06-source-code/00-divider.md"></section>
+                <section data-markdown="slides/06-source-code/01-code-perimeter.md"></section>
+                <section data-markdown="slides/06-source-code/02-code-area.md"></section>
+            </section>
+
+            <!-- 06. Заключение -->
+            <section class="outro-slide" data-markdown="slides/08-outro/01-conclusion.md"></section>
+
+        </div>
+    </div>
+
+    <!-- Локальные скрипты Reveal.js и плагинов -->
+    <script src="dist/reveal.js"></script>
+    <script src="dist/plugin/markdown.js"></script>
+    <script src="dist/plugin/highlight.js"></script>
+    <script src="plugin/menu/menu.js"></script>
+
+    <!-- Локальный KaTeX + авто-рендер формул -->
+    <script src="plugin/katex/katex.min.js"></script>
+    <script src="plugin/katex/contrib/auto-render.min.js"></script>
+
+    <!-- Твои программы -->
+    <script src="js/calculators.js"></script>
+
+    <script>
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        Reveal.initialize({
+            width: 1280,
+            height: 720,
+            margin: 0.06,
+            controls: true,
+            controlsTutorial: true,
+            navigationMode: 'linear',
+            progress: true,
+            center: false,
+            hash: true,
+            slideNumber: 'c/t',
+
+            keyboard: {
+                40: function() {
+                    if (Reveal.availableRoutes().down) {
+                        Reveal.down();
+                    } else {
+                        Reveal.next();
+                    }
+                }
+            },
+
+            menu: {
+                side: 'left',
+                numbers: true,
+                titleSelector: 'h1, h2, h3',
+                hideMissingTitles: false
+            },
+
+            plugins: [ RevealMarkdown, RevealHighlight, RevealMenu ]
+        }).then(() => {
+            renderMathInElement(document.querySelector('.slides'), {
+                delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '$', right: '$', display: false },
+                    { left: '\\(', right: '\\)', display: false },
+                    { left: '\\[', right: '\\]', display: true }
+                ],
+                throwOnError: false
+            });
+            Reveal.layout();
+        });
+    </script>
+</body>
+</html>
