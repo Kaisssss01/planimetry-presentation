@@ -3,6 +3,6 @@
 
 <div class="title-meta">
   <strong>Выполнил:</strong> Неходзяев Артур<br>
-  <strong>Группа:</strong> ОБ-03.02.01.03-31<br>
+  <strong>Группа:</strong> ОБ-03.02.01.03-41<br>
   <strong>Вариант:</strong> №4
 </div>
