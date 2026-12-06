@@ -16,6 +16,7 @@
 
     <!-- Тема Полярный графит -->
     <link rel="stylesheet" href="css/my-theme.css">
+        <link rel="stylesheet" href="plugin/menu/font-awesome/css/all.css">
 </head>
 <body>
 
@@ -300,6 +301,7 @@
 
     <!-- Твои программы -->
     <script src="js/calculators.js"></script>
+    <script src="slides-bundle.js"></script>
 
     <script>
         function toggleFullscreen() {
@@ -309,7 +311,19 @@
                 document.exitFullscreen();
             }
         }
-
+                    // Подгрузка .md слайдов из slides-bundle.js при открытии двойным кликом (file://)
+        if (window.location.protocol === 'file:' && window.SLIDES_BUNDLE) {
+            document.querySelectorAll('section[data-markdown]').forEach((sec) => {
+                const path = sec.getAttribute('data-markdown');
+                if (path && window.SLIDES_BUNDLE[path] !== undefined) {
+                    sec.setAttribute('data-markdown', '');
+                    const tpl = document.createElement('textarea');
+                    tpl.setAttribute('data-template', '');
+                    tpl.textContent = window.SLIDES_BUNDLE[path];
+                    sec.appendChild(tpl);
+                }
+            });
+        }
         Reveal.initialize({
             width: 1280,
             height: 720,
@@ -336,9 +350,9 @@
                 side: 'left',
                 numbers: true,
                 titleSelector: 'h1, h2, h3',
-                hideMissingTitles: false
+                hideMissingTitles: false,
+                loadIcons: false
             },
-
             plugins: [ RevealMarkdown, RevealHighlight, RevealMenu ]
         }).then(() => {
             renderMathInElement(document.querySelector('.slides'), {
