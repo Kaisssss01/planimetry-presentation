@@ -526,3 +526,17 @@ body[data-theme="gray"] .reveal img[src$=".svg"] {
     padding: 14px;
     border-radius: 12px;
 }
+
+/* Перекрываем базовые стили dist/theme/sky.css, чтобы сохранить твою тему */
+body, .reveal-viewport, .reveal {
+    background: var(--bg-outer) !important;
+    color: var(--text-main);
+    font-family: 'Segoe UI', Ubuntu, Cantarell, sans-serif;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+    font-family: 'Segoe UI', Ubuntu, Cantarell, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    text-shadow: none;
+}
